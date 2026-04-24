@@ -1,0 +1,175 @@
+import 'package:flutter/material.dart';
+
+import '../../core/config/constants.dart';
+
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle bodyStyle = TextStyle(
+      color: Colors.white.withValues(alpha: 0.85),
+      height: 1.4,
+    );
+
+    final TextStyle mutedStyle = TextStyle(
+      color: Colors.white.withValues(alpha: 0.7),
+      height: 1.35,
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('About')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Adaptive Gamification Library Demo',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'This application is a runnable integration demo for the '
+                        'adaptive_gamification Flutter library. It demonstrates how '
+                        'a host Flutter application can load an exported adaptive '
+                        'policy, convert learning telemetry into AdaptiveState, '
+                        'execute deterministic adaptive decisions, and display '
+                        'library-generated recommendation-related outputs.',
+                    style: bodyStyle,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'The primary software artifact is the reusable '
+                        'AdaptiveGamificationLibrary. This demo application is used '
+                        'to validate library integration in an application scenario.',
+                    style: mutedStyle,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _card(
+            title: 'Role of this Demo',
+            child: Text(
+              'This demo is not the main research artifact. Its role is to show '
+                  'that the reusable adaptive_gamification library can be integrated '
+                  'into a Flutter-based learning flow.\n\n'
+                  'The demo validates application-side integration, including policy '
+                  'loading, telemetry-to-state adaptation, deterministic decision '
+                  'execution, decision explanation, and session-level outcome display.',
+              style: bodyStyle,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _card(
+            title: 'What “Next Difficulty” means',
+            child: Text(
+              '“Next Difficulty” is the adaptive difficulty level returned by '
+                  'the library for the next question or next adaptive step.\n\n'
+                  'It is not a permanent learner level. In this demo, it is used as '
+                  'the next difficulty served within the current learning session.',
+              style: bodyStyle,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _card(
+            title: 'How the Adaptive Library Integration Works',
+            child: Text(
+              '1) An adaptive policy is trained externally and exported as a '
+                  'structured JSON artifact.\n'
+                  '2) The demo initializes AdaptiveGamificationLibrary from the '
+                  'exported policy asset.\n'
+                  '3) Application telemetry such as accuracy, response time, streak, '
+                  'and completion is converted into AdaptiveState using the '
+                  'library-provided QuizStateAdapter.\n'
+                  '4) The library executes deterministic policy lookup and returns '
+                  'an AdaptiveDecision.\n'
+                  '5) The demo displays the next difficulty, decision reason, support '
+                  'strategy, decision type, and lookup status as evidence of library '
+                  'integration.',
+              style: bodyStyle,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _card(
+            title: 'Library Outputs Displayed by the Demo',
+            child: Text(
+              'The demo displays selected outputs produced through the library '
+                  'integration layer, including:\n\n'
+                  '- next adaptive difficulty\n'
+                  '- decision reason\n'
+                  '- support strategy\n'
+                  '- source action\n'
+                  '- decision type\n'
+                  '- exact-match or fallback lookup status\n\n'
+                  'These outputs show that adaptive behavior is generated by the '
+                  'reusable library API rather than being hard-coded directly inside '
+                  'the user interface.',
+              style: bodyStyle,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _card(
+            title: 'Configuration',
+            child: Text(
+              'Policy asset path:\n${AppConstants.policyAssetPath}\n\n'
+                  'Lesson bank asset path:\n${AppConstants.lessonBankAssetPath}\n\n'
+                  'Version: ${AppConstants.appVersion}',
+              style: bodyStyle,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _card(
+            title: 'Project Links',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('pub.dev: ${AppConstants.pubDevUrl}', style: bodyStyle),
+                const SizedBox(height: 6),
+                Text('GitHub: ${AppConstants.githubUrl}', style: bodyStyle),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Tip: complete an adaptive session, then open Analytics to inspect '
+                'session trends, final difficulty progression, and recorded adaptive '
+                'outcomes.',
+            style: mutedStyle,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _card({
+    required String title,
+    required Widget child,
+  }) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: 8),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
+}

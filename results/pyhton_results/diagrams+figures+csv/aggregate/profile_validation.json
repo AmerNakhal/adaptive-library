@@ -1,0 +1,47 @@
+[
+  {
+    "profile": "stable_high",
+    "episodes": 300,
+    "mean_reward": -0.22525964598641357,
+    "std_reward": 0.3618739233058778,
+    "min_reward": -0.8020160296476055,
+    "max_reward": 0.49680892693233275,
+    "median_reward": -0.3661097057955729
+  },
+  {
+    "profile": "slow_consistent",
+    "episodes": 300,
+    "mean_reward": 0.6124324885877613,
+    "std_reward": 0.27829999548034595,
+    "min_reward": -0.5809327997640821,
+    "max_reward": 0.9409250077548277,
+    "median_reward": 0.6926508625469132
+  },
+  {
+    "profile": "fluctuating",
+    "episodes": 300,
+    "mean_reward": 0.2984367032545825,
+    "std_reward": 0.38580863804939775,
+    "min_reward": -0.6177070436165213,
+    "max_reward": 0.8411724654051201,
+    "median_reward": 0.45452088651692724
+  },
+  {
+    "profile": "low_motivation",
+    "episodes": 300,
+    "mean_reward": 0.6189711415319678,
+    "std_reward": 0.28479674122697046,
+    "min_reward": -0.4088538731184411,
+    "max_reward": 0.9028666219656317,
+    "median_reward": 0.6994845199556408
+  },
+  {
+    "profile": "recovery",
+    "episodes": 300,
+    "mean_reward": 0.5772273919719919,
+    "std_reward": 0.5261156153339926,
+    "min_reward": -0.5312879854817588,
+    "max_reward": 0.9925948797285971,
+    "median_reward": 0.844182218372854
+  }
+]

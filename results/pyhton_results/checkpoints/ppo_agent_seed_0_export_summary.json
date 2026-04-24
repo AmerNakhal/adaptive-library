@@ -1,0 +1,6 @@
+{
+  "checkpoint": "checkpoints/ppo_agent_seed_0.pt",
+  "metadata": "checkpoints/ppo_agent_seed_0.metadata.json",
+  "torchscript": "checkpoints/ppo_agent_seed_0_scripted.pt",
+  "torchscript_mode": "script"
+}

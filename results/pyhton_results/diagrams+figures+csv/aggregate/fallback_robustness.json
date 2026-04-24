@@ -1,0 +1,122 @@
+[
+  {
+    "case_id": "exact_mid",
+    "case_type": "exact_grid",
+    "state": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "output": {
+      "key": "eng=0.50|mot=0.50|flow=0.50|perf=0.50",
+      "found_exact_match": true,
+      "used_fallback": false,
+      "action": 4,
+      "action_label": "Motivation boost",
+      "decision_type": "motivational_support",
+      "support_strategy": "motivation_support"
+    },
+    "success": true
+  },
+  {
+    "case_id": "low_edge",
+    "case_type": "edge_low",
+    "state": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "output": {
+      "key": "eng=0.00|mot=0.00|flow=0.00|perf=0.00",
+      "found_exact_match": true,
+      "used_fallback": false,
+      "action": 5,
+      "action_label": "Flow task",
+      "decision_type": "flow_regulation",
+      "support_strategy": "flow_alignment"
+    },
+    "success": true
+  },
+  {
+    "case_id": "high_edge",
+    "case_type": "edge_high",
+    "state": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "output": {
+      "key": "eng=1.00|mot=1.00|flow=1.00|perf=1.00",
+      "found_exact_match": true,
+      "used_fallback": false,
+      "action": 3,
+      "action_label": "Hard task",
+      "decision_type": "progressive_escalation",
+      "support_strategy": "challenge_escalation"
+    },
+    "success": true
+  },
+  {
+    "case_id": "near_grid_1",
+    "case_type": "near_grid",
+    "state": [
+      0.52,
+      0.49,
+      0.51,
+      0.48
+    ],
+    "output": {
+      "key": "eng=0.50|mot=0.50|flow=0.50|perf=0.50",
+      "found_exact_match": false,
+      "used_fallback": true,
+      "action": 4,
+      "action_label": "Motivation boost",
+      "decision_type": "motivational_support",
+      "support_strategy": "motivation_support"
+    },
+    "success": true
+  },
+  {
+    "case_id": "near_grid_2",
+    "case_type": "near_grid",
+    "state": [
+      0.73,
+      0.76,
+      0.24,
+      0.27
+    ],
+    "output": {
+      "key": "eng=0.75|mot=0.75|flow=0.25|perf=0.25",
+      "found_exact_match": false,
+      "used_fallback": true,
+      "action": 5,
+      "action_label": "Flow task",
+      "decision_type": "flow_regulation",
+      "support_strategy": "flow_alignment"
+    },
+    "success": true
+  },
+  {
+    "case_id": "imbalanced_case",
+    "case_type": "stress_case",
+    "state": [
+      0.18,
+      0.22,
+      0.78,
+      0.81
+    ],
+    "output": {
+      "key": "eng=0.25|mot=0.25|flow=0.75|perf=0.75",
+      "found_exact_match": false,
+      "used_fallback": true,
+      "action": 4,
+      "action_label": "Motivation boost",
+      "decision_type": "motivational_support",
+      "support_strategy": "motivation_support"
+    },
+    "success": true
+  }
+]

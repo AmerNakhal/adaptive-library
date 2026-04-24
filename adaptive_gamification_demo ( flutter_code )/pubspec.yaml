@@ -1,0 +1,30 @@
+name: adaptive_gamification_demo
+description: "A Flutter demo app for validating integration of the adaptive_gamification library in learning scenarios."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  adaptive_gamification: ^0.2.0
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  collection: ^1.18.0
+  intl: ^0.19.0
+  fl_chart: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/policies/adaptive_policy.json
+    - assets/data/lesson_bank.json

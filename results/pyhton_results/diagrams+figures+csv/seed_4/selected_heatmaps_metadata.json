@@ -1,0 +1,36 @@
+{
+  "type": "selected",
+  "resolution": 0.25,
+  "x_axis": "motivation",
+  "y_axis": "engagement",
+  "fixed_conditions": [
+    {
+      "flow": 0.2,
+      "performance": 0.2
+    },
+    {
+      "flow": 0.8,
+      "performance": 0.2
+    },
+    {
+      "flow": 0.2,
+      "performance": 0.8
+    },
+    {
+      "flow": 0.8,
+      "performance": 0.8
+    },
+    {
+      "flow": 0.5,
+      "performance": 0.5
+    }
+  ],
+  "action_labels": {
+    "0": "Rest",
+    "1": "Easy task",
+    "2": "Medium task",
+    "3": "Hard task",
+    "4": "Motivation boost",
+    "5": "Flow task"
+  }
+}

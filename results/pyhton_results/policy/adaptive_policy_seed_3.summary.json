@@ -1,0 +1,10 @@
+{
+  "format_version": "2.1",
+  "policy_type": "deterministic_lookup_table",
+  "export_mode": "deterministic_policy_lookup_export",
+  "state_dim": 4,
+  "num_exported_states": 625,
+  "export_resolution": 0.25,
+  "action_selection": "deterministic_argmax",
+  "num_actions": 6
+}

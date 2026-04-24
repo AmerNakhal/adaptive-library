@@ -1,0 +1,72 @@
+[
+  {
+    "state_key": "eng=0.25|mot=0.25|flow=0.25|perf=0.25",
+    "repeats": 100,
+    "identical": true,
+    "reference_output": {
+      "key": "eng=0.25|mot=0.25|flow=0.25|perf=0.25",
+      "found_exact_match": true,
+      "used_fallback": false,
+      "action": 5,
+      "action_label": "Flow task",
+      "decision_type": "flow_regulation",
+      "support_strategy": "flow_alignment"
+    }
+  },
+  {
+    "state_key": "eng=0.50|mot=0.50|flow=0.50|perf=0.50",
+    "repeats": 100,
+    "identical": true,
+    "reference_output": {
+      "key": "eng=0.50|mot=0.50|flow=0.50|perf=0.50",
+      "found_exact_match": true,
+      "used_fallback": false,
+      "action": 4,
+      "action_label": "Motivation boost",
+      "decision_type": "motivational_support",
+      "support_strategy": "motivation_support"
+    }
+  },
+  {
+    "state_key": "eng=0.75|mot=0.75|flow=0.75|perf=0.75",
+    "repeats": 100,
+    "identical": true,
+    "reference_output": {
+      "key": "eng=0.75|mot=0.75|flow=0.75|perf=0.75",
+      "found_exact_match": true,
+      "used_fallback": false,
+      "action": 4,
+      "action_label": "Motivation boost",
+      "decision_type": "motivational_support",
+      "support_strategy": "motivation_support"
+    }
+  },
+  {
+    "state_key": "eng=0.35|mot=0.40|flow=0.30|perf=0.45",
+    "repeats": 100,
+    "identical": true,
+    "reference_output": {
+      "key": "eng=0.25|mot=0.50|flow=0.25|perf=0.50",
+      "found_exact_match": false,
+      "used_fallback": true,
+      "action": 5,
+      "action_label": "Flow task",
+      "decision_type": "flow_regulation",
+      "support_strategy": "flow_alignment"
+    }
+  },
+  {
+    "state_key": "eng=0.70|mot=0.55|flow=0.80|perf=0.72",
+    "repeats": 100,
+    "identical": true,
+    "reference_output": {
+      "key": "eng=0.75|mot=0.50|flow=0.75|perf=0.75",
+      "found_exact_match": false,
+      "used_fallback": true,
+      "action": 4,
+      "action_label": "Motivation boost",
+      "decision_type": "motivational_support",
+      "support_strategy": "motivation_support"
+    }
+  }
+]

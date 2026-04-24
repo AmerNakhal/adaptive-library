@@ -1,0 +1,23 @@
+{
+  "artifact_type": "ppo_agent_export",
+  "num_states": 4,
+  "num_actions": 6,
+  "hidden_sizes": [
+    128,
+    64
+  ],
+  "activation": "relu",
+  "learning_rate": 0.00015,
+  "torchscript_requested": true,
+  "seed": 3,
+  "episodes": 4000,
+  "device": "cpu",
+  "policy_export_resolution": 0.25,
+  "policy_state_decimals": 2,
+  "reproducibility": {
+    "seed": 3,
+    "deterministic_torch_requested": true,
+    "cuda_available": false,
+    "torch_deterministic_algorithms_enabled": true
+  }
+}

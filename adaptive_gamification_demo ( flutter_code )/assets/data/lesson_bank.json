@@ -1,0 +1,482 @@
+{
+  "schema_version": "1.0.0",
+  "domain": "cybersecurity_fundamentals",
+  "language": "en",
+  "generated_at": "2026-03-23",
+  "meta": {
+    "title": "Adaptive Cybersecurity Micro-Lessons",
+    "description": "A small lesson bank for demonstrating adaptive difficulty adjustment using an external RL policy.",
+    "difficulty_levels": ["veryEasy", "easy", "medium", "hard", "veryHard"],
+    "grading": "mcq_single_choice"
+  },
+  "lessons": [
+    {
+      "lesson_id": "L1",
+      "track": "Networking Basics",
+      "title": "Networking Fundamentals (IP, Ports, Protocols)",
+      "summary": "Core networking terms used in security: IP, ports, TCP/UDP, DNS, HTTP/HTTPS.",
+      "estimated_minutes": 12,
+      "prerequisites": [],
+      "tags": ["networking", "tcp", "udp", "dns", "http"],
+      "questions": [
+        {
+          "question_id": "L1-Q01",
+          "difficulty": "veryEasy",
+          "prompt": "What does IP stand for?",
+          "options": ["Internet Protocol", "Internal Program", "Interface Port", "Input Packet"],
+          "correct_index": 0,
+          "explanation": "IP stands for Internet Protocol, used for addressing and routing packets.",
+          "estimated_time_sec": 20,
+          "points": 5,
+          "tags": ["ip", "basics"]
+        },
+        {
+          "question_id": "L1-Q02",
+          "difficulty": "veryEasy",
+          "prompt": "Which protocol is used to load web pages securely?",
+          "options": ["HTTP", "FTP", "HTTPS", "SMTP"],
+          "correct_index": 2,
+          "explanation": "HTTPS is HTTP over TLS, providing encryption and integrity.",
+          "estimated_time_sec": 25,
+          "points": 5,
+          "tags": ["https", "tls"]
+        },
+        {
+          "question_id": "L1-Q03",
+          "difficulty": "easy",
+          "prompt": "What is a port in networking?",
+          "options": [
+            "A physical connector on a router",
+            "A logical endpoint for network services",
+            "A file-sharing protocol",
+            "A type of encryption key"
+          ],
+          "correct_index": 1,
+          "explanation": "Ports identify application/service endpoints (e.g., 443 for HTTPS).",
+          "estimated_time_sec": 30,
+          "points": 8,
+          "tags": ["ports", "services"]
+        },
+        {
+          "question_id": "L1-Q04",
+          "difficulty": "easy",
+          "prompt": "DNS is primarily used to:",
+          "options": [
+            "Encrypt traffic",
+            "Translate domain names to IP addresses",
+            "Block malware",
+            "Compress files"
+          ],
+          "correct_index": 1,
+          "explanation": "DNS resolves names (example.com) into IP addresses.",
+          "estimated_time_sec": 25,
+          "points": 8,
+          "tags": ["dns"]
+        },
+        {
+          "question_id": "L1-Q05",
+          "difficulty": "medium",
+          "prompt": "Which statement best describes TCP?",
+          "options": [
+            "Connectionless and best-effort delivery",
+            "Connection-oriented with reliable, ordered delivery",
+            "Used only for email",
+            "Encrypts packets by default"
+          ],
+          "correct_index": 1,
+          "explanation": "TCP provides reliable, ordered delivery using acknowledgments and retransmissions.",
+          "estimated_time_sec": 35,
+          "points": 10,
+          "tags": ["tcp"]
+        },
+        {
+          "question_id": "L1-Q06",
+          "difficulty": "medium",
+          "prompt": "Which protocol is typically connectionless?",
+          "options": ["TCP", "UDP", "TLS", "HTTP/2"],
+          "correct_index": 1,
+          "explanation": "UDP is connectionless and does not guarantee delivery.",
+          "estimated_time_sec": 30,
+          "points": 10,
+          "tags": ["udp"]
+        },
+        {
+          "question_id": "L1-Q07",
+          "difficulty": "hard",
+          "prompt": "A client opens a web page via HTTPS. Which port is most commonly used?",
+          "options": ["21", "22", "80", "443"],
+          "correct_index": 3,
+          "explanation": "HTTPS commonly uses TCP port 443.",
+          "estimated_time_sec": 20,
+          "points": 12,
+          "tags": ["https", "ports"]
+        },
+        {
+          "question_id": "L1-Q08",
+          "difficulty": "hard",
+          "prompt": "Which is a correct order of layers for a typical TCP/IP data flow (simplified)?",
+          "options": [
+            "Application → Transport → Internet → Link",
+            "Transport → Application → Link → Internet",
+            "Link → Application → Transport → Internet",
+            "Internet → Link → Transport → Application"
+          ],
+          "correct_index": 0,
+          "explanation": "Common simplified order: Application, Transport (TCP/UDP), Internet (IP), Link (Ethernet/Wi-Fi).",
+          "estimated_time_sec": 45,
+          "points": 12,
+          "tags": ["tcpip", "layers"]
+        },
+        {
+          "question_id": "L1-Q09",
+          "difficulty": "veryHard",
+          "prompt": "A DNS cache poisoning attack mainly targets which security property?",
+          "options": ["Availability", "Integrity", "Confidentiality", "Non-repudiation"],
+          "correct_index": 1,
+          "explanation": "DNS poisoning corrupts name→IP mappings, attacking integrity of DNS responses.",
+          "estimated_time_sec": 50,
+          "points": 15,
+          "tags": ["dns", "attacks"]
+        },
+        {
+          "question_id": "L1-Q10",
+          "difficulty": "veryHard",
+          "prompt": "Why might UDP be preferred over TCP for real-time voice/video in many cases?",
+          "options": [
+            "UDP automatically encrypts traffic",
+            "UDP avoids retransmission delays, favoring low latency",
+            "UDP guarantees packet ordering",
+            "UDP has built-in authentication"
+          ],
+          "correct_index": 1,
+          "explanation": "Real-time apps often prefer low latency over perfect reliability; TCP retransmissions can add delay.",
+          "estimated_time_sec": 55,
+          "points": 15,
+          "tags": ["udp", "realtime"]
+        }
+      ]
+    },
+    {
+      "lesson_id": "L2",
+      "track": "Web Security",
+      "title": "Web & Authentication Basics (Sessions, Cookies, MFA)",
+      "summary": "Understand cookies, sessions, authentication factors, and common web security pitfalls.",
+      "estimated_minutes": 14,
+      "prerequisites": ["L1"],
+      "tags": ["web", "auth", "cookies", "sessions", "mfa"],
+      "questions": [
+        {
+          "question_id": "L2-Q01",
+          "difficulty": "veryEasy",
+          "prompt": "What is MFA?",
+          "options": [
+            "Multi-Factor Authentication",
+            "Main Firewall Access",
+            "Managed File Archive",
+            "Multiple File Authorization"
+          ],
+          "correct_index": 0,
+          "explanation": "MFA uses two or more independent authentication factors.",
+          "estimated_time_sec": 25,
+          "points": 5,
+          "tags": ["mfa", "auth"]
+        },
+        {
+          "question_id": "L2-Q02",
+          "difficulty": "veryEasy",
+          "prompt": "A cookie is primarily stored on the:",
+          "options": ["Server only", "Client (browser)", "Router", "DNS server"],
+          "correct_index": 1,
+          "explanation": "Cookies are stored in the browser and sent to the server with requests.",
+          "estimated_time_sec": 25,
+          "points": 5,
+          "tags": ["cookies"]
+        },
+        {
+          "question_id": "L2-Q03",
+          "difficulty": "easy",
+          "prompt": "What is the main purpose of a session ID cookie?",
+          "options": [
+            "Encrypt traffic",
+            "Identify a user session on the server",
+            "Block malware downloads",
+            "Speed up DNS resolution"
+          ],
+          "correct_index": 1,
+          "explanation": "The session ID links browser requests to a server-side session state.",
+          "estimated_time_sec": 35,
+          "points": 8,
+          "tags": ["sessions", "cookies"]
+        },
+        {
+          "question_id": "L2-Q04",
+          "difficulty": "easy",
+          "prompt": "Which option is an example of 'something you have'?",
+          "options": ["Password", "Security token / phone", "PIN", "Mother's maiden name"],
+          "correct_index": 1,
+          "explanation": "A device or token is 'something you have'.",
+          "estimated_time_sec": 30,
+          "points": 8,
+          "tags": ["auth_factors"]
+        },
+        {
+          "question_id": "L2-Q05",
+          "difficulty": "medium",
+          "prompt": "What is a common risk if session cookies are not protected with Secure/HttpOnly flags?",
+          "options": [
+            "DNS poisoning",
+            "Session hijacking via client-side scripts or insecure transport",
+            "Port scanning",
+            "SQL database corruption"
+          ],
+          "correct_index": 1,
+          "explanation": "HttpOnly reduces JS access; Secure ensures cookies only go over HTTPS.",
+          "estimated_time_sec": 55,
+          "points": 10,
+          "tags": ["sessions", "cookies", "security_flags"]
+        },
+        {
+          "question_id": "L2-Q06",
+          "difficulty": "medium",
+          "prompt": "Which is a typical protection against brute-force login attempts?",
+          "options": [
+            "Disable TLS",
+            "Rate limiting / account lockouts",
+            "Allow unlimited retries",
+            "Store passwords in plaintext"
+          ],
+          "correct_index": 1,
+          "explanation": "Rate limiting and lockouts reduce brute-force success.",
+          "estimated_time_sec": 35,
+          "points": 10,
+          "tags": ["bruteforce", "defense"]
+        },
+        {
+          "question_id": "L2-Q07",
+          "difficulty": "hard",
+          "prompt": "What does 'SameSite' cookie attribute help mitigate?",
+          "options": ["XSS", "CSRF", "SQL Injection", "DDoS"],
+          "correct_index": 1,
+          "explanation": "SameSite reduces cross-site cookie sending, mitigating CSRF.",
+          "estimated_time_sec": 45,
+          "points": 12,
+          "tags": ["cookies", "csrf"]
+        },
+        {
+          "question_id": "L2-Q08",
+          "difficulty": "hard",
+          "prompt": "Which statement about password storage is correct?",
+          "options": [
+            "Store passwords encrypted with a reversible key",
+            "Store passwords as plain MD5",
+            "Store passwords as salted hashes using a strong algorithm",
+            "Store passwords in logs for debugging"
+          ],
+          "correct_index": 2,
+          "explanation": "Use a slow hashing scheme with salts (e.g., bcrypt/argon2) rather than reversible encryption.",
+          "estimated_time_sec": 55,
+          "points": 12,
+          "tags": ["passwords", "hashing"]
+        },
+        {
+          "question_id": "L2-Q09",
+          "difficulty": "veryHard",
+          "prompt": "In a typical web app, which component should validate authorization for protected actions?",
+          "options": [
+            "Only the client UI",
+            "Only CDN cache",
+            "The server-side backend enforcing access control",
+            "DNS resolver"
+          ],
+          "correct_index": 2,
+          "explanation": "Authorization must be enforced server-side; clients can be modified by attackers.",
+          "estimated_time_sec": 50,
+          "points": 15,
+          "tags": ["authz", "backend"]
+        },
+        {
+          "question_id": "L2-Q10",
+          "difficulty": "veryHard",
+          "prompt": "What is the key security reason to prefer short-lived access tokens with refresh tokens?",
+          "options": [
+            "It makes HTTPS unnecessary",
+            "It reduces the blast radius if an access token is stolen",
+            "It prevents SQL injection",
+            "It guarantees user anonymity"
+          ],
+          "correct_index": 1,
+          "explanation": "Short-lived tokens limit the time window of misuse if compromised; refresh tokens can be rotated/revoked.",
+          "estimated_time_sec": 60,
+          "points": 15,
+          "tags": ["tokens", "security"]
+        }
+      ]
+    },
+    {
+      "lesson_id": "L3",
+      "track": "Threats & Defense",
+      "title": "Common Attacks & Defensive Controls (Phishing, Malware, Least Privilege)",
+      "summary": "Recognize common attacks and map them to practical defenses.",
+      "estimated_minutes": 13,
+      "prerequisites": ["L1", "L2"],
+      "tags": ["threats", "controls", "phishing", "malware", "least_privilege"],
+      "questions": [
+        {
+          "question_id": "L3-Q01",
+          "difficulty": "veryEasy",
+          "prompt": "Phishing is mainly an attack that targets:",
+          "options": ["Hardware", "Humans / social engineering", "Power supply", "DNS caching only"],
+          "correct_index": 1,
+          "explanation": "Phishing is a social engineering technique aimed at tricking people.",
+          "estimated_time_sec": 25,
+          "points": 5,
+          "tags": ["phishing", "social_engineering"]
+        },
+        {
+          "question_id": "L3-Q02",
+          "difficulty": "veryEasy",
+          "prompt": "What is malware?",
+          "options": [
+            "A secure protocol",
+            "Malicious software",
+            "A type of firewall rule",
+            "A password policy"
+          ],
+          "correct_index": 1,
+          "explanation": "Malware is software designed to harm or exploit systems.",
+          "estimated_time_sec": 20,
+          "points": 5,
+          "tags": ["malware"]
+        },
+        {
+          "question_id": "L3-Q03",
+          "difficulty": "easy",
+          "prompt": "Which is a common sign of phishing email?",
+          "options": [
+            "It comes from a known friend always",
+            "It pressures you to act urgently and click a link",
+            "It uses perfect grammar",
+            "It includes TLS certificates"
+          ],
+          "correct_index": 1,
+          "explanation": "Phishing often uses urgency and deceptive links/attachments.",
+          "estimated_time_sec": 30,
+          "points": 8,
+          "tags": ["phishing"]
+        },
+        {
+          "question_id": "L3-Q04",
+          "difficulty": "easy",
+          "prompt": "Least privilege means:",
+          "options": [
+            "Everyone should be admin",
+            "Give users only the access they need to do their job",
+            "Disable MFA",
+            "Store all data publicly"
+          ],
+          "correct_index": 1,
+          "explanation": "Least privilege reduces damage if an account is compromised.",
+          "estimated_time_sec": 30,
+          "points": 8,
+          "tags": ["least_privilege"]
+        },
+        {
+          "question_id": "L3-Q05",
+          "difficulty": "medium",
+          "prompt": "What is a key benefit of enabling automatic security updates?",
+          "options": [
+            "It guarantees no attacks will happen",
+            "It patches known vulnerabilities faster",
+            "It disables the firewall",
+            "It encrypts all emails automatically"
+          ],
+          "correct_index": 1,
+          "explanation": "Updates reduce exposure time to known vulnerabilities.",
+          "estimated_time_sec": 35,
+          "points": 10,
+          "tags": ["patching", "vulnerabilities"]
+        },
+        {
+          "question_id": "L3-Q06",
+          "difficulty": "medium",
+          "prompt": "Which control best helps reduce damage from ransomware?",
+          "options": [
+            "Backups + restore testing",
+            "Disabling logging",
+            "Using HTTP instead of HTTPS",
+            "Sharing admin passwords"
+          ],
+          "correct_index": 0,
+          "explanation": "Reliable backups and tested recovery reduce ransomware impact.",
+          "estimated_time_sec": 40,
+          "points": 10,
+          "tags": ["ransomware", "backups"]
+        },
+        {
+          "question_id": "L3-Q07",
+          "difficulty": "hard",
+          "prompt": "A user’s credentials are stolen via phishing. Which combination is most effective to reduce impact?",
+          "options": [
+            "MFA + least privilege + anomaly detection",
+            "Disable MFA + shared accounts",
+            "Increase password length only",
+            "Remove all logs"
+          ],
+          "correct_index": 0,
+          "explanation": "Layered controls reduce account takeover impact and improve detection/response.",
+          "estimated_time_sec": 55,
+          "points": 12,
+          "tags": ["mfa", "least_privilege", "detection"]
+        },
+        {
+          "question_id": "L3-Q08",
+          "difficulty": "hard",
+          "prompt": "What is the primary purpose of EDR (Endpoint Detection and Response)?",
+          "options": [
+            "Replace DNS servers",
+            "Detect suspicious activity on endpoints and support response actions",
+            "Encrypt Wi-Fi networks automatically",
+            "Block all emails"
+          ],
+          "correct_index": 1,
+          "explanation": "EDR focuses on endpoint telemetry, detection, investigation, and response.",
+          "estimated_time_sec": 50,
+          "points": 12,
+          "tags": ["edr", "detection"]
+        },
+        {
+          "question_id": "L3-Q09",
+          "difficulty": "veryHard",
+          "prompt": "Why is logging important in security operations?",
+          "options": [
+            "It makes systems slower, so attackers quit",
+            "It provides evidence for detection, investigation, and incident response",
+            "It replaces firewalls",
+            "It prevents phishing by default"
+          ],
+          "correct_index": 1,
+          "explanation": "Logs support detection, triage, forensics, and understanding attack paths.",
+          "estimated_time_sec": 55,
+          "points": 15,
+          "tags": ["logging", "incident_response"]
+        },
+        {
+          "question_id": "L3-Q10",
+          "difficulty": "veryHard",
+          "prompt": "Which statement best describes defense-in-depth?",
+          "options": [
+            "Use only one strong control",
+            "Use multiple layers of controls so if one fails others still reduce risk",
+            "Disable all network access",
+            "Rely only on user training"
+          ],
+          "correct_index": 1,
+          "explanation": "Defense-in-depth uses multiple complementary controls to reduce overall risk.",
+          "estimated_time_sec": 50,
+          "points": 15,
+          "tags": ["defense_in_depth"]
+        }
+      ]
+    }
+  ]
+}

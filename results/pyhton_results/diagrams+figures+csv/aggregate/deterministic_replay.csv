@@ -1,0 +1,6 @@
+state_key,repeats,identical
+eng=0.25|mot=0.25|flow=0.25|perf=0.25,100,True
+eng=0.50|mot=0.50|flow=0.50|perf=0.50,100,True
+eng=0.75|mot=0.75|flow=0.75|perf=0.75,100,True
+eng=0.35|mot=0.40|flow=0.30|perf=0.45,100,True
+eng=0.70|mot=0.55|flow=0.80|perf=0.72,100,True

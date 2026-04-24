@@ -1,0 +1,18 @@
+{
+  "type": "comprehensive",
+  "resolution": 0.25,
+  "x_axis": "motivation",
+  "y_axis": "engagement",
+  "aggregated_over": [
+    "flow",
+    "performance"
+  ],
+  "action_labels": {
+    "0": "Rest",
+    "1": "Easy task",
+    "2": "Medium task",
+    "3": "Hard task",
+    "4": "Motivation boost",
+    "5": "Flow task"
+  }
+}

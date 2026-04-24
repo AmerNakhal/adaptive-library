@@ -1,0 +1,123 @@
+# =========================================================
+# Extended Validation
+# =========================================================
+#seed: 42
+seeds: [0, 1, 2, 3, 4]
+device: cpu
+
+validation_profiles:
+  - stable_high
+  - slow_consistent
+  - fluctuating
+  - low_motivation
+  - recovery
+
+validation_scenarios:
+  - standard_progressive
+  - recovery_after_drop
+  - high_performance_progression
+  - fluctuating_behavior
+
+profile_eval:
+  episodes_per_profile: 300
+
+scenario_eval:
+  episodes_per_scenario: 100
+  scripted_mode: true
+
+runtime_eval:
+  replay_runs: 100
+  latency_iterations: 1000
+  stress_noise_levels: [0.00, 0.05, 0.10]
+  robustness_eval_episodes: 200
+
+artifacts:
+  multi_seed_summary_csv: multi_seed_summary.csv
+  profile_validation_csv: profile_validation.csv
+  scenario_validation_csv: scenario_validation.csv
+  runtime_metrics_csv: runtime_metrics.csv
+  replay_results_csv: deterministic_replay.csv
+  robustness_results_csv: fallback_robustness.csv
+
+# =========================================================
+# Environment
+# State semantics:
+#   [engagement, motivation, flow, performance]
+# =========================================================
+num_states: 4
+num_actions: 6
+max_steps_per_episode: 50
+initial_state: [0.55, 0.55, 0.50, 0.45]
+
+# =========================================================
+# PPO / Optimization
+# =========================================================
+lr: 0.00015
+gamma: 0.99
+gae_lambda: 0.95
+clip_epsilon: 0.2
+update_epochs: 20
+batch_size: 128
+entropy_coef: 0.03
+value_loss_coef: 0.5
+max_grad_norm: 0.5
+normalize_advantages: true
+
+hidden_sizes: [128, 64]
+activation: relu
+
+# =========================================================
+# Training
+# =========================================================
+episodes: 4000
+print_every: 10
+
+# =========================================================
+# Evaluation
+# =========================================================
+eval_episodes: 1000
+deterministic_eval: true
+static_baseline_action: 2
+ablation_replacement_action: 2
+
+# =========================================================
+# Reward Configuration
+# =========================================================
+reward:
+  engagement_weight: 0.22
+  motivation_weight: 0.20
+  flow_weight: 0.23
+  performance_weight: 0.35
+  overload_penalty: 0.08
+  instability_penalty: 0.03
+  repetition_penalty: 0.025
+  collapse_penalty: 0.15
+  fatigue_debt_penalty: 0.035
+  terminal_bonus: 0.0
+  reward_clip: [-1.0, 1.0]
+  reward_normalization: false
+
+dynamics:
+  transition_noise: 0.01
+  phase_switch_noise: 0.08
+
+# =========================================================
+# Export Configuration
+# =========================================================
+export_resolution: 0.25
+export_state_decimals: 2
+export_policy_filename: adaptive_policy.json
+export_model_filename: ppo_agent.pt
+
+# =========================================================
+# Logging / Visualization
+# =========================================================
+num_selected_heatmaps: 5
+heatmap_resolution: 0.1
+
+# =========================================================
+# Paths
+# =========================================================
+results_dir: results
+export_dir: export
+model_dir: checkpoints

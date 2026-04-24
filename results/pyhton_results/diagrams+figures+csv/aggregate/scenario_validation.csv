@@ -1,0 +1,5 @@
+scenario_id,scenario_name,profile,episodes,max_steps,mean_reward,std_reward,min_reward,max_reward,median_reward
+standard_progressive,Standard Progressive Learning,slow_consistent,100,50,0.5687247618446577,0.33158317683547006,-0.5300479870142369,0.8945743904932801,0.6786832355740655
+recovery_after_drop,Recovery After Performance Drop,recovery,100,50,0.4998612140432613,0.5571245807916804,-0.5341238521494175,0.9714923666079788,0.8300282061614598
+high_performance_progression,High-Performance Fast Progression,stable_high,100,50,-0.1992640556556813,0.37679216081951405,-0.742305717495153,0.5325484810881159,-0.3336331600354083
+fluctuating_behavior,Fluctuating Interaction Behavior,fluctuating,100,50,0.3822163518547429,0.32786516506234437,-0.5984999931149051,0.8097271111568849,0.5006389759033447
